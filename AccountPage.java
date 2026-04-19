@@ -51,7 +51,6 @@ public class AccountPage extends JFrame implements ActionListener {
         
         JPanel infoPanel = new JPanel();
         infoPanel.setLayout(new BoxLayout(infoPanel, BoxLayout.Y_AXIS));
-        //infoPanel.setBorder(BorderFactory.createEmptyBorder(20, 75, 20, 150));
 
         JLabel nameLabel = new JLabel("Username: ");
         nameLabel.setFont(new Font("Arial", Font.BOLD, 28));
@@ -107,8 +106,6 @@ public class AccountPage extends JFrame implements ActionListener {
 
         this.add(mainPanel);
         this.setVisible(true);
-        
-        
     }
 
     @Override
@@ -126,6 +123,9 @@ public class AccountPage extends JFrame implements ActionListener {
         }
         if (e.getSource() == this.changeUsernameButton) {
             changeUsername();
+        }
+        if (e.getSource() == this.changePasswordButton) {
+            changePassword();
         }
         
     }
@@ -151,6 +151,7 @@ public class AccountPage extends JFrame implements ActionListener {
                             userFound = true;
                             parts[0] = newUsername;
                             this.currentUsernameLabel.setText(newUsername);
+                            this.currentUser = newUsername;
                         }
                     }
                     updatedUserInfo += String.join(",", parts) + "\n";  
@@ -179,6 +180,48 @@ public class AccountPage extends JFrame implements ActionListener {
         }
         else {
             JOptionPane.showMessageDialog(this, "Username is already in use.");
+        }
+    }
+    public void changePassword() {
+        String newPassword = JOptionPane.showInputDialog("Enter new password:");
+        String updatedUserInfo = "";
+        boolean userFound = false;
+        if (newPassword = null) {
+            return;
+        }
+        try {
+            File file = new File("accounts.txt");
+            Scanner fileReader = new Scanner(file);
+            while (fileReader.hasNextLine()) {
+                String line = fineReader.nextLine();
+                String[] parts = line.split(",");
+                if (parts.length == 8) {
+                    if (this.currentUser.equalsIgnoreCase(parts[0])){
+                        userFound = true;
+                        parts[1] = newPassword;
+                        this.currentPasswordLabel.setText(newPassword);
+                        this.currentPassword = newPassword;
+                    }
+                }
+                updatedUserInfo += Sting.join(",", parts) + "\n";
+            }
+            fileReader.close();
+            if (!userFound) {
+                JOptionPane.showMessageDialog(this, "There was an error changing the password.");
+                return;
+            }
+            try {
+                FileWriter writer = new FileWriter("accounts.txt");
+                writer.write(updatedUserInfo);
+                writer.close();
+                JOptionPane.showMessageDialog(this, "Password updated successfully.");
+            }
+            catch (IOException e) {
+                JOptionPane.showMessageDialog(this, "There was an error changing the password.");
+            }
+        }
+        catch (FileNotFoundException e){
+            JOptionPane.showMessageDialog(this, "There was an error changing the password.");
         }
     }
 }
